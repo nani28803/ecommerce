@@ -1,0 +1,98 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product View</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div id="navbar"></div>
+
+<h2 style="text-align:center;">Product Details</h2>
+
+<!-- ===== Product Section ===== -->
+<div class="product-view">
+
+  <!-- Image -->
+  <img id="productImage" src="images/p1.jpg" alt="product">
+
+  <!-- Details -->
+  <div class="details">
+    <h2 id="productName">Product Name</h2>
+    <p id="productPrice">₹0</p>
+    <p id="productDesc">This is a sample product description.</p>
+
+    <!-- Ratings -->
+    <p>⭐⭐⭐⭐☆</p>
+
+    <!-- Button -->
+    <button onclick="addToCart()">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- ===== Related Products ===== -->
+<h3 style="text-align:center;">Related Products</h3>
+
+<div class="product-box">
+  <div class="product">
+    <h4>Headphones</h4>
+    <p>₹999</p>
+  </div>
+
+  <div class="product">
+    <h4>Shoes</h4>
+    <p>₹1499</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<div id="footer"></div>
+
+<script src="js/script.js"></script>
+
+<script>
+// ===== Get Data From URL =====
+let params = new URLSearchParams(window.location.search);
+let name = params.get("name");
+let price = params.get("price");
+
+// ===== Display Product =====
+if (name && price) {
+  document.getElementById("productName").innerText = name;
+  document.getElementById("productPrice").innerText = "₹" + price;
+  document.getElementById("productDesc").innerText =
+    name + " is a high quality product with best features.";
+}
+
+// ===== Add to Cart =====
+function addToCart() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  cart.push({
+    name: document.getElementById("productName").innerText,
+    price: document.getElementById("productPrice").innerText.replace("₹","")
+  });
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  alert("Product added to cart!");
+}
+
+// ===== Load Navbar =====
+fetch("components/navbar.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("navbar").innerHTML = data);
+
+// ===== Load Footer =====
+fetch("components/footer.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("footer").innerHTML = data);
+
+</script>
+
+</body>
+</html>
+```

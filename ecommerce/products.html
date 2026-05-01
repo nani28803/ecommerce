@@ -1,0 +1,113 @@
+```html id="gq3v6m"
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div id="navbar"></div>
+
+<h2 style="text-align:center;">All Products</h2>
+
+<!-- Filters -->
+<div style="text-align:center; margin:20px;">
+  
+  <!-- Category Filter -->
+  <select id="categoryFilter" onchange="filterProducts()">
+    <option value="all">All Categories</option>
+    <option value="electronics">Electronics</option>
+    <option value="clothes">Clothes</option>
+    <option value="shoes">Shoes</option>
+  </select>
+
+  <!-- Price Filter -->
+  <select id="priceFilter" onchange="filterProducts()">
+    <option value="all">All Prices</option>
+    <option value="500">Below ₹500</option>
+    <option value="1000">Below ₹1000</option>
+    <option value="2000">Below ₹2000</option>
+  </select>
+
+</div>
+
+<!-- Product List -->
+<div class="product-box" id="productList"></div>
+
+<!-- Footer -->
+<div id="footer"></div>
+
+<script src="js/script.js"></script>
+
+<script>
+// Product Data
+let products = [
+  {name: "Headphones", price: 999, category: "electronics"},
+  {name: "Mobile", price: 1500, category: "electronics"},
+  {name: "T-Shirt", price: 400, category: "clothes"},
+  {name: "Jeans", price: 1200, category: "clothes"},
+  {name: "Shoes", price: 1800, category: "shoes"},
+  {name: "Sneakers", price: 900, category: "shoes"}
+];
+
+// Display Products
+function displayProducts(list) {
+  let html = "";
+  list.forEach(p => {
+    html += `
+      <div class="product">
+        <h3>${p.name}</h3>
+        <p>₹${p.price}</p>
+        <a href="product-view.html?name=${p.name}&price=${p.price}">
+  <button>View</button>
+</a>
+      </div>
+    `;
+  });
+  document.getElementById("productList").innerHTML = html;
+}
+
+// Filter Function
+function filterProducts() {
+  let category = document.getElementById("categoryFilter").value;
+  let price = document.getElementById("priceFilter").value;
+
+  let filtered = products.filter(p => {
+
+    let categoryMatch = (category === "all" || p.category === category);
+    let priceMatch = (price === "all" || p.price <= price);
+
+    return categoryMatch && priceMatch;
+  });
+
+  displayProducts(filtered);
+}
+
+// Add to Cart (Basic)
+function addToCart(name, price) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({name, price});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Added to cart");
+}
+
+// Initial Load
+displayProducts(products);
+
+// Load Navbar
+fetch("components/navbar.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("navbar").innerHTML = data);
+
+// Load Footer
+fetch("components/footer.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("footer").innerHTML = data);
+
+</script>
+
+</body>
+</html>
+```

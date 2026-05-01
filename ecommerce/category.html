@@ -1,0 +1,98 @@
+```html id="cat2"
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Categories</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div id="navbar"></div>
+
+<h2 style="text-align:center;">Categories</h2>
+
+<div class="category-page">
+
+  <!-- Category List -->
+  <div class="category-list">
+    <h3>Categories</h3>
+
+    <ul>
+      <li onclick="loadCategory('electronics')">Electronics</li>
+      <li onclick="loadCategory('clothes')">Clothes</li>
+      <li onclick="loadCategory('shoes')">Shoes</li>
+    </ul>
+  </div>
+
+  <!-- Category Content -->
+  <div class="category-content">
+    <h3 id="categoryTitle">Select a Category</h3>
+    <p id="categoryDesc">Click a category to view products.</p>
+
+    <div id="categoryProducts" class="product-box"></div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div id="footer"></div>
+
+<script src="js/script.js"></script>
+
+<script>
+
+// Product Data
+let products = [
+  {name: "Headphones", price: 999, category: "electronics"},
+  {name: "Mobile", price: 1500, category: "electronics"},
+  {name: "T-Shirt", price: 400, category: "clothes"},
+  {name: "Jeans", price: 1200, category: "clothes"},
+  {name: "Shoes", price: 1800, category: "shoes"},
+  {name: "Sneakers", price: 900, category: "shoes"}
+];
+
+// Load Category
+function loadCategory(cat) {
+  let title = document.getElementById("categoryTitle");
+  let desc = document.getElementById("categoryDesc");
+  let container = document.getElementById("categoryProducts");
+
+  title.innerText = cat.toUpperCase();
+
+  desc.innerText = "Showing products for " + cat;
+
+  let filtered = products.filter(p => p.category === cat);
+
+  let html = "";
+
+  filtered.forEach(p => {
+    html += `
+      <div class="product">
+        <h4>${p.name}</h4>
+        <p>₹${p.price}</p>
+        <a href="product-view.html?name=${p.name}&price=${p.price}">
+          <button>View</button>
+        </a>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+// Load Navbar
+fetch("components/navbar.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("navbar").innerHTML = data);
+
+// Load Footer
+fetch("components/footer.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("footer").innerHTML = data);
+
+</script>
+
+</body>
+</html>
+```

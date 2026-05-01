@@ -1,0 +1,54 @@
+```html id="o2"
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Confirmation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div id="navbar"></div>
+
+<h2 style="text-align:center;">Order Confirmation</h2>
+
+<div class="order-container">
+
+  <h3>🎉 Your Order has been Placed Successfully!</h3>
+
+  <p>Order ID: <span id="orderId"></span></p>
+
+  <p>Status: <b>Confirmed ✅</b></p>
+
+  <a href="index.html">
+    <button>Back to Home</button>
+  </a>
+
+</div>
+
+<!-- Footer -->
+<div id="footer"></div>
+
+<script>
+// ===== Get Order ID from URL =====
+let params = new URLSearchParams(window.location.search);
+let id = params.get("id");
+
+// Display Order ID
+document.getElementById("orderId").innerText = id || "N/A";
+
+// Load Navbar
+fetch("components/navbar.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("navbar").innerHTML = data);
+
+// Load Footer
+fetch("components/footer.html")
+  .then(res => res.text())
+  .then(data => document.getElementById("footer").innerHTML = data);
+
+</script>
+
+</body>
+</html>
+```

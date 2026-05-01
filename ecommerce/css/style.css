@@ -1,0 +1,273 @@
+body {
+  font-family: Arial;
+  margin: 0;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  background: black;
+  color: white;
+  padding: 10px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+/* Slider */
+.slider img {
+  width: 100%;
+  height: 300px;
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+/* Categories */
+.categories {
+  text-align: center;
+  padding: 20px;
+}
+
+.category-box {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.category {
+  background: #eee;
+  padding: 10px;
+}
+
+/* Products */
+.products {
+  text-align: center;
+}
+
+.product-box {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background-image: url("https://coolbackgrounds.imgix.net/5uWJWkeNbfKj1xCb0QYw4W/5f98c1cf50300f106e1027609733e4cb/white-triangle.jpg?w=3840&q=60&auto=format,compress");
+}
+
+.product {
+  border: 1px solid #ccc;
+  padding: 10px;
+  width: 150px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  background: black;
+  color: white;
+  padding: 10px;
+}
+
+/* Scroll Button */
+#topBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: none;
+}
+
+
+.product-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.product {
+  border: 1px solid #ccc;
+  padding: 15px;
+  width: 180px;
+  text-align: center;
+}
+
+button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.product-view {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
+}
+
+.product-view img {
+  width: 250px;
+}
+
+.details {
+  max-width: 300px;
+}
+
+.product-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.product {
+  border: 1px solid #ccc;
+  padding: 15px;
+  width: 180px;
+  text-align: center;
+}
+
+
+.checkout-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+}
+
+.order-summary, .form-container {
+  border: 1px solid #ccc;
+  padding: 20px;
+  width: 40%;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+}
+
+/* About Section */
+.about {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
+}
+
+.about img {
+  width: 250px;
+}
+
+.about-text {
+  max-width: 400px;
+}
+
+/* Features */
+.feature-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px;
+}
+
+.feature {
+  background: #eee;
+  padding: 15px;
+}
+
+/* Testimonials */
+.testimonial-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px;
+}
+
+.testimonial {
+  border: 1px solid #ccc;
+  padding: 15px;
+  width: 200px;
+  text-align: center;
+  background-image: url("https://marketplace.canva.com/EAHCK5ZB0Zk/1/0/1600w/canva-pink-monochrome-simple-modern-minimalist-fashion-brand-logo-tZXsyPMS_TQ.jpg");
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+}
+
+.contact-info, .contact-form {
+  border: 1px solid #ccc;
+  padding: 20px;
+  width: 40%;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+}
+
+textarea {
+  height: 80px;
+}
+
+.order-container {
+  text-align: center;
+  padding: 50px;
+}
+
+.order-container button {
+  padding: 10px 20px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.product-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.category-page {
+  display: flex;
+  padding: 20px;
+}
+
+.category-list {
+  width: 25%;
+  border-right: 1px solid #ccc;
+  background-image: url("https://marketplace.canva.com/EAHCK5ZB0Zk/1/0/1600w/canva-pink-monochrome-simple-modern-minimalist-fashion-brand-logo-tZXsyPMS_TQ.jpg");
+}
+
+.category-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.category-list li {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.category-list li:hover {
+  background: #f0f0f0;
+}
+
+.category-content {
+  width: 75%;
+  padding: 20px;
+  background-image: url("https://marketplace.canva.com/EAHCK5ZB0Zk/1/0/1600w/canva-pink-monochrome-simple-modern-minimalist-fashion-brand-logo-tZXsyPMS_TQ.jpg");
+}
+
+body {
+  background-image: url("https://thumbs.dreamstime.com/b/happy-young-woman-using-shopping-apps-her-smartphone-doing-online-shopping-carrying-lot-colorful-shopping-bags-150706248.jpg");
+}
